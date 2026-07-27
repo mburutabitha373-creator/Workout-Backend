@@ -39,3 +39,38 @@ class Workout(db.Model):
 
     def __repr__(self):
         return f"<Workout {self.id}>"
+class WorkoutExercise(db.Model):
+    __tablename__ = "workout_exercises"
+
+    id = db.Column(db.Integer, primary_key=True)
+
+    workout_id = db.Column(
+        db.Integer,
+        db.ForeignKey("workouts.id"),
+        nullable=False
+    )
+
+    exercise_id = db.Column(
+        db.Integer,
+        db.ForeignKey("exercises.id"),
+        nullable=False
+    )
+
+    reps = db.Column(db.Integer, default=0)
+    sets = db.Column(db.Integer, default=1)
+    duration_seconds = db.Column(db.Integer, default=0)
+
+    __table_args__ = (
+        CheckConstraint("sets > 0", name="check_sets_positive"),
+        CheckConstraint("reps >= 0", name="check_reps_non_negative"),
+        CheckConstraint(
+            "duration_seconds >= 0",
+            name="check_duration_seconds_non_negative"
+        ),
+    )
+
+    def __repr__(self):
+        return (
+            f"<WorkoutExercise Workout={self.workout_id} "
+            f"Exercise={self.exercise_id}>"
+        )
