@@ -18,6 +18,18 @@ class Exercise(db.Model):
 
     def __repr__(self):
         return f"<Exercise {self.name}>"
+        workout_exercises = db.relationship(
+        "WorkoutExercise",
+        back_populates="exercise",
+        cascade="all, delete-orphan"
+    )
+
+    workouts = db.relationship(
+        "Workout",
+        secondary="workout_exercises",
+        back_populates="exercises",
+        viewonly=True
+    )
 
 class Workout(db.Model):
     __tablename__ = "workouts"
@@ -39,6 +51,18 @@ class Workout(db.Model):
 
     def __repr__(self):
         return f"<Workout {self.id}>"
+        workout_exercises = db.relationship(
+        "WorkoutExercise",
+        back_populates="workout",
+        cascade="all, delete-orphan"
+    )
+
+    exercises = db.relationship(
+        "Exercise",
+        secondary="workout_exercises",
+        back_populates="workouts",
+        viewonly=True
+    )
 class WorkoutExercise(db.Model):
     __tablename__ = "workout_exercises"
 
@@ -74,3 +98,12 @@ class WorkoutExercise(db.Model):
             f"<WorkoutExercise Workout={self.workout_id} "
             f"Exercise={self.exercise_id}>"
         )
+        workout = db.relationship(
+        "Workout",
+        back_populates="workout_exercises"
+    )
+
+    exercise = db.relationship(
+        "Exercise",
+        back_populates="workout_exercises"
+    )
