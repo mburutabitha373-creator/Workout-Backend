@@ -14,9 +14,7 @@ migrate = Migrate(app, db)
 
 @app.route("/")
 def home():
-    return {
-        "message": "Workout API is running!"
-    }
+    return {"message": "Workout API is running!"}
 
 
 if __name__ == "__main__":
